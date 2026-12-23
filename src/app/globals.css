@@ -1,31 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
-:root {
-  --bg-primary: #0a0a0b;
-  --bg-secondary: #111113;
-  --bg-tertiary: #18181b;
-  --accent: #00ff88;
-  --accent-dim: #00cc6a;
-  --accent-glow: rgba(0, 255, 136, 0.15);
-  --text-primary: #f0f0f0;
-  --text-secondary: #8a8a9a;
-  --text-tertiary: #5a5a6a;
-  --border: #222228;
-  --font-display: 'JetBrains Mono', monospace;
-  --font-body: 'Outfit', sans-serif;
-}
-
 @theme inline {
-  --color-background: var(--bg-primary);
-  --color-foreground: var(--text-primary);
-  --font-sans: var(--font-body);
-  --font-mono: var(--font-display);
+  --color-background: #0a0a0b;
+  --color-surface: #111113;
+  --color-raised: #18181b;
+  --color-accent: #00ff88;
+  --color-accent-dim: #00cc6a;
+  --color-fg: #f0f0f0;
+  --color-muted: #a0a0ae;
+  --color-faint: #80808f;
+  --color-line: #2a2a31;
+  --font-sans: var(--font-outfit), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--accent-dim) var(--bg-secondary);
+  scrollbar-color: #00cc6a #111113;
 }
 
 html {
@@ -33,15 +24,18 @@ html {
 }
 
 body {
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: var(--font-body);
+  @apply bg-background font-sans text-fg;
   overflow-x: hidden;
 }
 
+:focus-visible {
+  outline: 2px solid #00ff88;
+  outline-offset: 4px;
+}
+
 ::selection {
-  background: var(--accent);
-  color: var(--bg-primary);
+  background: #00ff88;
+  color: #0a0a0b;
 }
 
 /* Grain overlay */
@@ -66,7 +60,7 @@ body {
 
 .cursor-blink::after {
   content: '▊';
-  color: var(--accent);
+  color: #00ff88;
   animation: blink 1s step-end infinite;
   margin-left: 2px;
 }
@@ -98,20 +92,34 @@ body {
     radial-gradient(ellipse at 50% 80%, rgba(0, 255, 136, 0.03) 0%, transparent 50%);
 }
 
-/* Scroll indicator */
-@keyframes scrollDown {
-  0% { transform: translateY(0); opacity: 1; }
-  50% { transform: translateY(8px); opacity: 0.5; }
-  100% { transform: translateY(0); opacity: 1; }
-}
-
-.scroll-indicator {
-  animation: scrollDown 2s ease-in-out infinite;
-}
-
 /* Section divider line */
 .section-line {
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  background: linear-gradient(90deg, transparent, #00ff88, transparent);
   opacity: 0.3;
+}
+
+@layer components {
+  .button-primary,
+  .button-secondary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded px-6 py-3 font-mono text-sm transition-all duration-200;
+  }
+
+  .button-primary {
+    @apply bg-accent font-bold text-background hover:bg-accent-dim;
+  }
+
+  .button-secondary {
+    @apply border border-line font-medium text-muted hover:border-accent hover:text-accent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cursor-blink::after {
+    animation: none;
+  }
 }
